@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RajEmployee | Rajasthan 7th Pay Commission Calculator</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">₹</div>
+        <div>
+          <div class="brand-title">Rajasthan 7th Pay Calculator</div>
+          <div class="brand-sub">Rajasthan Civil Services (Revised Pay) Rules, 2017</div>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="rule-pill">FD Rules: F.15(1)FD/Rules/2017</span>
+        <nav class="quick-nav" aria-label="Section links">
+          <a href="#calcForm">Calculator</a>
+          <a href="#resultsSection" id="navResultsLink" hidden>Results</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="intro-banner no-print">
+      <div class="intro-text">
+        <h1>Rajasthan 7th Pay Commission Calculator</h1>
+        <p class="intro-hi">राजस्थान 7वां वेतन आयोग (RPS Rules, 2017) — पे-फिक्सेशन, मासिक वेतन एवं एरियर कैलकुलेटर</p>
+        <p class="intro-en">Compute your 7th Pay Matrix Level, Cell fixation, allowances (DA, HRA, CCA, NPA), career progression, and 2017 arrear installments accurately.</p>
+      </div>
+      <div class="intro-notice">
+        <strong>Notice:</strong> Results are for calculation assistance only and do not constitute an official pay sanction order.
+      </div>
+    </section>
+
+    <form id="calcForm" class="calc-form no-print" novalidate>
+      <!-- Section 1: Employee Information -->
+      <section class="form-section">
+        <div class="section-head">
+          <span class="step-num">01</span>
+          <div>
+            <h2>Employee Information <span class="hi-inline">/ कर्मचारी विवरण</span></h2>
+            <p>Basic service profile and status on the opted date of pay fixation.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="employeeName">Employee / Officer Name <span class="hi-label">(कर्मचारी का नाम)</span></label>
+            <input type="text" id="employeeName" placeholder="e.g. Rajesh Kumar Sharma" required>
+          </div>
+          <div class="field">
+            <label for="departmentName">Department / Office <span class="hi-label">(विभाग / कार्यालय)</span></label>
+            <input type="text" id="departmentName" placeholder="e.g. GSSS Jaipur" required>
+          </div>
+          <div class="field">
+            <label for="designation">Designation <span class="hi-label">(पदनाम)</span></label>
+            <input type="text" id="designation" placeholder="e.g. Teacher / LDC / Medical Officer" required>
+          </div>
+          <div class="field">
+            <label for="fileNumber">File / Order Number <span class="hi-label">(पत्रावली संख्या — वैकल्पिक)</span></label>
+            <input type="text" id="fileNumber" placeholder="Optional file reference">
+          </div>
+          <div class="field">
+            <label for="serviceName">Service Category <span class="hi-label">(सेवा संवर्ग)</span></label>
+            <select id="serviceName">
+              <option>Subordinate Service</option>
+              <option>Ministerial Service</option>
+              <option>State Service</option>
+              <option>Secretariat Service</option>
+              <option>Teaching Service</option>
+              <option>Medical Service</option>
+              <option>Engineering Service</option>
+              <option>Police Service</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Employee Status on Opted Date <span class="hi-label">(सेवा स्थिति)</span></label>
+            <div class="segmented">
+              <label><input type="radio" name="status" value="Regular" checked><span>Regular (नियमित)</span></label>
+              <label><input type="radio" name="status" value="Probation"><span>Probationer (परिवीक्षाधीन)</span></label>
+            </div>
+          </div>
+          <div class="field" id="probationGroup" hidden>
+            <label for="probationDate">Probation Completion Date <span class="hi-label">(परिवीक्षा पूर्ण तिथि)</span></label>
+            <input type="date" id="probationDate">
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Pay Details -->
+      <section class="form-section">
+        <div class="section-head">
+          <span class="step-num">02</span>
+          <div>
+            <h2>Pay Details <span class="hi-inline">/ वेतन विवरण</span></h2>
+            <p>6th Pay Running Pay Band, Grade Pay, and combined Basic Pay (Band Pay + Grade Pay).</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="optionDate">Option Date <span class="hi-label">(विकल्प तिथि)</span></label>
+            <input type="date" id="optionDate" value="2016-01-01" min="2016-01-01" required>
+          </div>
+          <div class="field">
+            <label for="gradePayCode">Existing Pay Band &amp; Grade Pay <span class="hi-label">(पे-बैंड व ग्रेड-पे)</span></label>
+            <select id="gradePayCode"></select>
+          </div>
+          <div class="field">
+            <label for="oldBasic">Existing Basic Pay (Band Pay + GP) <span class="hi-label">(वर्तमान मूल वेतन)</span></label>
+            <input type="number" id="oldBasic" min="1" step="1" placeholder="e.g. 23390" required>
+          </div>
+          <div class="field">
+            <label for="derivedLevel">Applicable Pay Level <span class="hi-label">(पे-मैट्रिक्स लेवल)</span></label>
+            <input type="text" id="derivedLevel" readonly class="readonly-input" value="Level-13 (PB-2 GP 5400)">
+          </div>
+          <div class="field">
+            <label for="revisedBasicPreview">Revised Basic Pay (7th Pay) <span class="hi-label">(संशोधित मूल वेतन)</span></label>
+            <input type="text" id="revisedBasicPreview" readonly class="readonly-input" placeholder="Auto-calculated on Calculate">
+          </div>
+          <div class="field">
+            <label>Fixation Basis <span class="hi-label">(निर्धारण आधार)</span></label>
+            <div class="info-chip" id="fixationRuleChip">Rule 11(1)(A) • 2.57 Fitment Factor (Schedule-I Part-B)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Allowances -->
+      <section class="form-section">
+        <div class="section-head">
+          <span class="step-num">03</span>
+          <div>
+            <h2>Allowances <span class="hi-inline">/ भत्ते (HRA, CCA, NPA)</span></h2>
+            <p>Revised allowances effective 01-10-2017 (Jan–Sep 2017 allowances remain at 6th Pay rates).</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="cityClass">HRA City Classification <span class="hi-label">(मकान किराया भत्ता श्रेणी)</span></label>
+            <select id="cityClass">
+              <option value="Z">Class 'Z' — Other Places (8% / 9% / 10%)</option>
+              <option value="Y">Class 'Y' — Jaipur, Jodhpur, Ajmer, Bikaner, Kota (16% / 18% / 20%)</option>
+              <option value="None">None (0%)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ccaCity">CCA City <span class="hi-label">(शहरी क्षतिपूर्ति भत्ता)</span></label>
+            <select id="ccaCity">
+              <option value="None">None</option>
+              <option value="Jaipur">Jaipur (UA) — ₹620 / ₹1,000</option>
+              <option value="Ajmer">Ajmer — ₹320 / ₹620</option>
+              <option value="Bikaner">Bikaner — ₹320 / ₹620</option>
+              <option value="Jodhpur">Jodhpur — ₹320 / ₹620</option>
+              <option value="Kota">Kota — ₹320 / ₹620</option>
+            </select>
+          </div>
+          <div class="field" id="npaFieldWrap">
+            <label>Doctor NPA Applicable (20%, Ceiling ₹2,18,600) <span class="hi-label">(एन.पी.ए.)</span></label>
+            <div class="segmented">
+              <label><input type="radio" name="npa" value="No" checked><span>No (नहीं)</span></label>
+              <label><input type="radio" name="npa" value="Yes"><span>Yes (हाँ — चिकित्सक)</span></label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Career Progression -->
+      <section class="form-section">
+        <div class="section-head">
+          <span class="step-num">04</span>
+          <div>
+            <h2>Career Progression <span class="hi-inline">/ एसीपी एवं पदोन्नति</span></h2>
+            <p id="acpCategoryHint">Rule 14 (9 / 18 / 27 years up to Level-13) • Enable only if applicable.</p>
+          </div>
+        </div>
+        <div class="toggle-pills">
+          <label class="toggle-pill"><input type="checkbox" id="acpEnabled"><span>Assured Career Progression (ACP)</span></label>
+          <label class="toggle-pill"><input type="checkbox" id="firstPromoEnabled"><span>First Promotion (प्रथम पदोन्नति)</span></label>
+          <label class="toggle-pill"><input type="checkbox" id="secondPromoEnabled"><span>Second Promotion (द्वितीय पदोन्नति)</span></label>
+        </div>
+
+        <div id="acpGroup" class="sub-panel grid-2" hidden>
+          <div class="field"><label for="acpDate">ACP Effective Date</label><input type="date" id="acpDate"></div>
+          <div class="field"><label>Increment Applicable</label><div class="segmented"><label><input type="radio" name="acpInc" value="Yes" checked><span>Yes</span></label><label><input type="radio" name="acpInc" value="No"><span>No</span></label></div></div>
+          <div class="field"><label for="acpPayband">ACP Grade Pay / Level</label><select id="acpPayband"></select></div>
+        </div>
+
+        <div id="firstPromoGroup" class="sub-panel grid-2" hidden>
+          <div class="field"><label for="firstActualDate">1st Promotion Actual Date</label><input type="date" id="firstActualDate"></div>
+          <div class="field"><label for="firstJoiningDate">1st Promotion Joining Date</label><input type="date" id="firstJoiningDate"></div>
+          <div class="field"><label>Increment Applicable</label><div class="segmented"><label><input type="radio" name="firstInc" value="Yes" checked><span>Yes</span></label><label><input type="radio" name="firstInc" value="No"><span>No</span></label></div></div>
+          <div class="field"><label for="firstPayband">1st Promotion Grade Pay / Level</label><select id="firstPayband"></select></div>
+        </div>
+
+        <div id="secondPromoGroup" class="sub-panel grid-2" hidden>
+          <div class="field"><label for="secondActualDate">2nd Promotion Actual Date</label><input type="date" id="secondActualDate"></div>
+          <div class="field"><label for="secondJoiningDate">2nd Promotion Joining Date</label><input type="date" id="secondJoiningDate"></div>
+          <div class="field"><label>Increment Applicable</label><div class="segmented"><label><input type="radio" name="secondInc" value="Yes" checked><span>Yes</span></label><label><input type="radio" name="secondInc" value="No"><span>No</span></label></div></div>
+          <div class="field"><label for="secondPayband">2nd Promotion Grade Pay / Level</label><select id="secondPayband"></select></div>
+        </div>
+      </section>
+
+      <!-- Section 5: Arrear Calculation -->
+      <section class="form-section">
+        <div class="section-head">
+          <span class="step-num">05</span>
+          <div>
+            <h2>Arrear Calculation Period <span class="hi-inline">/ एरियर गणना अवधि</span></h2>
+            <p>2016 is notional; cash arrears accrue from 01-01-2017 (or Option Date if later).</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="arrearStartPreview">Arrear Start Month <span class="hi-label">(प्रारंभ माह)</span></label>
+            <input type="text" id="arrearStartPreview" readonly class="readonly-input" value="January 2017">
+          </div>
+          <div class="field">
+            <label for="arrearEndDate">Arrear / Calculation End Date <span class="hi-label">(अंतिम तिथि)</span></label>
+            <input type="date" id="arrearEndDate" value="2017-09-30" min="2017-01-01" required>
+          </div>
+        </div>
+      </section>
+
+      <!-- Action Bar -->
+      <div class="action-bar">
+        <button type="button" id="calcPayBtn" class="btn btn-primary">Calculate Pay (गणना करें)</button>
+        <button type="button" id="viewStatementBtn" class="btn btn-secondary">View Salary Statement</button>
+        <button type="button" id="viewArrearBtn" class="btn btn-secondary">View Arrear Details</button>
+        <button type="button" id="downloadWordBtn" class="btn btn-outline" disabled>Download Word (.doc)</button>
+        <button type="button" id="printBtn" class="btn btn-outline" disabled>Print / Save PDF</button>
+        <button type="button" id="resetBtn" class="btn btn-danger-ghost">Reset</button>
+      </div>
+    </form>
+
+    <div id="messages" class="no-print"></div>
+
+    <section id="resultsSection" hidden>
+      <div id="summaryMount" class="no-print"></div>
+
+      <div class="result-tabs no-print" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="statement">Pay Fixation Statement</button>
+        <button type="button" class="tab-btn" data-tab="arrear">Arrear Calculation Sheet</button>
+        <button type="button" class="tab-btn" data-tab="timeline">Progression &amp; Explanation</button>
+      </div>
+
+      <div id="tab-statement" class="tab-panel active">
+        <div id="statementMount"></div>
+      </div>
+      <div id="tab-arrear" class="tab-panel" hidden>
+        <div id="arrearMount"></div>
+      </div>
+      <div id="tab-timeline" class="tab-panel no-print" hidden>
+        <div id="explanationMount"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./components/app.js"></script>
+</body>
+</html>
