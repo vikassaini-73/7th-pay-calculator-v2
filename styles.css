@@ -50,11 +50,11 @@ body {
 .brand { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .brand-logo-link { display: inline-flex; align-items: center; }
 .brand-logo { height: 38px; width: auto; display: block; object-fit: contain; }
-.brand-divider { width: 1px; height: 30px; background: var(--border); }
 .brand-title { font-size: 1.08rem; font-weight: 700; letter-spacing: -0.01em; color: var(--navy); }
 .brand-sub { font-size: 0.78rem; color: var(--muted); }
 
-.header-meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.header-meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-left: auto; }
+.header-title-right { text-align: right; }
 .quick-nav { display: flex; gap: 12px; }
 .quick-nav a { color: var(--teal); text-decoration: none; font-size: 0.85rem; font-weight: 700; }
 .quick-nav a:hover { text-decoration: underline; }
@@ -291,6 +291,8 @@ body {
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
+  .header-meta { margin-left: 0; width: 100%; justify-content: space-between; }
+  .header-title-right { text-align: left; }
   .page-wrap { padding: 0 12px; }
   .grid-2, .kpi-grid { grid-template-columns: 1fr; }
   .action-bar .btn { width: 100%; }
